@@ -32,4 +32,84 @@ const renderRecipes = (recipeArray) => {
   recipeContainer.innerHTML = recipeHTML;
 };
 
-renderRecipes(recipes);
+// --- State ---
+let currentFilter = 'all';
+let currentSort = 'none';
+
+// --- Pure filter functions ---
+const filterByDifficulty = (recipesArr, difficulty) => {
+  return recipesArr.filter(r => r.difficulty === difficulty);
+};
+
+const filterByTime = (recipesArr, maxTime) => {
+  return recipesArr.filter(r => r.time <= maxTime);
+};
+
+const applyFilter = (recipesArr, filterType) => {
+  switch (filterType) {
+    case 'easy':
+    case 'medium':
+    case 'hard':
+      return filterByDifficulty(recipesArr, filterType);
+    case 'quick':
+      return filterByTime(recipesArr, 30);
+    case 'all':
+    default:
+      return recipesArr.slice();
+  }
+};
+
+// --- Pure sort functions (use spread before sort) ---
+const sortByName = (recipesArr) => {
+  return [...recipesArr].sort((a, b) => a.title.localeCompare(b.title));
+};
+
+const sortByTime = (recipesArr) => {
+  return [...recipesArr].sort((a, b) => a.time - b.time);
+};
+
+const applySort = (recipesArr, sortType) => {
+  switch (sortType) {
+    case 'name':
+      return sortByName(recipesArr);
+    case 'time':
+      return sortByTime(recipesArr);
+    case 'none':
+    default:
+      return recipesArr.slice();
+  }
+};
+
+// Central update function: applies filter, then sort, then renders
+const updateDisplay = () => {
+  const filtered = applyFilter(recipes, currentFilter);
+  const sorted = applySort(filtered, currentSort);
+  renderRecipes(sorted);
+};
+
+// --- Event listeners for buttons ---
+document.addEventListener('DOMContentLoaded', () => {
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const sortButtons = document.querySelectorAll('.sort-btn');
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentFilter = btn.getAttribute('data-filter');
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateDisplay();
+    });
+  });
+
+  sortButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentSort = btn.getAttribute('data-sort');
+      sortButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateDisplay();
+    });
+  });
+
+  // Initial render
+  updateDisplay();
+});
