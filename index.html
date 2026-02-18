@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RecipeJS - Your Functional Cooking Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>🍳 RecipeJS</h1>
+    <p>Your Functional Cooking Companion</p>
+    <div class="search-bar">
+      <input 
+        type="text" 
+        id="search-input" 
+        placeholder="Search recipes by title or ingredients..."
+        aria-label="Search recipes"
+      >
+      <button id="clear-search-btn" class="clear-search-btn" style="display: none;">✕</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div class="filters">
+        <button class="btn filter-btn active" data-filter="all">All Recipes</button>
+        <button class="btn filter-btn" data-filter="easy">Easy Recipes</button>
+        <button class="btn filter-btn" data-filter="medium">Medium Recipes</button>
+        <button class="btn filter-btn" data-filter="hard">Hard Recipes</button>
+        <button class="btn filter-btn" data-filter="quick">Quick Recipes (under 30 minutes)</button>
+        <button class="btn filter-btn" data-filter="favorites">❤️ Favorites Only</button>
+      </div>
+
+      <div class="sorts">
+        <button class="btn sort-btn" data-sort="none">No Sort</button>
+        <button class="btn sort-btn" data-sort="name">Name (A–Z)</button>
+        <button class="btn sort-btn" data-sort="time">Time (Fastest First)</button>
+      </div>
+    </section>
+
+    <div class="recipe-counter">Showing 8 of 8 recipes</div>
+
+    <div id="recipe-container">
+      <!-- Recipe cards will be rendered here by JavaScript -->
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
